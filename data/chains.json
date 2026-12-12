@@ -1,0 +1,92 @@
+{
+  "chains": {
+    "ethereum": {
+      "id": 1,
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "explorer": "etherscan",
+      "explorerUrl": "https://etherscan.io",
+      "logo": "🔷",
+      "rpc": "https://eth.llamarpc.com",
+      "nativeToken": "ETH",
+      "blockTime": 12,
+      "isTestnet": false
+    },
+    "bsc": {
+      "id": 56,
+      "name": "BSC",
+      "symbol": "BNB",
+      "explorer": "bscscan",
+      "explorerUrl": "https://bscscan.com",
+      "logo": "🟡",
+      "rpc": "https://bsc-dataseed.binance.org",
+      "nativeToken": "BNB",
+      "blockTime": 3,
+      "isTestnet": false
+    },
+    "polygon": {
+      "id": 137,
+      "name": "Polygon",
+      "symbol": "MATIC",
+      "explorer": "polygonscan",
+      "explorerUrl": "https://polygonscan.com",
+      "logo": "🟣",
+      "rpc": "https://polygon-rpc.com",
+      "nativeToken": "MATIC",
+      "blockTime": 2,
+      "isTestnet": false
+    },
+    "arbitrum": {
+      "id": 42161,
+      "name": "Arbitrum",
+      "symbol": "ETH",
+      "explorer": "arbiscan",
+      "explorerUrl": "https://arbiscan.io",
+      "logo": "🔵",
+      "rpc": "https://arb1.arbitrum.io/rpc",
+      "nativeToken": "ETH",
+      "blockTime": 0.25,
+      "isTestnet": false
+    },
+    "optimism": {
+      "id": 10,
+      "name": "Optimism",
+      "symbol": "ETH",
+      "explorer": "optimistic",
+      "explorerUrl": "https://optimistic.etherscan.io",
+      "logo": "🔴",
+      "rpc": "https://mainnet.optimism.io",
+      "nativeToken": "ETH",
+      "blockTime": 2,
+      "isTestnet": false
+    },
+    "base": {
+      "id": 8453,
+      "name": "Base",
+      "symbol": "ETH",
+      "explorer": "basescan",
+      "explorerUrl": "https://basescan.org",
+      "logo": "🔵",
+      "rpc": "https://mainnet.base.org",
+      "nativeToken": "ETH",
+      "blockTime": 2,
+      "isTestnet": false
+    },
+    "avalanche": {
+      "id": 43114,
+      "name": "Avalanche",
+      "symbol": "AVAX",
+      "explorer": "avaxscan",
+      "explorerUrl": "https://snowtrace.io",
+      "logo": "🔺",
+      "rpc": "https://api.avax.network/ext/bc/C/rpc",
+      "nativeToken": "AVAX",
+      "blockTime": 2,
+      "isTestnet": false
+    }
+  },
+  "chainDetection": {
+    "defaultChain": "ethereum",
+    "fallbackOrder": ["ethereum", "bsc", "polygon", "arbitrum", "optimism", "base", "avalanche"]
+  }
+}

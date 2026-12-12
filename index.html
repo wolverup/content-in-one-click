@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content IN One Click — Token → Full Content Package</title>
+  <meta name="description" content="Enter any token contract → Get research, script, thumbnails, shorts, metadata & watchlist in one click. Built for crypto creators.">
+  <meta property="og:title" content="Content IN One Click — Token → Full Content Package">
+  <meta property="og:description" content="Enter any token contract → Get research, script, thumbnails, shorts, metadata & watchlist in one click.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="badge">Built by <a href="https://x.com/WOLV090" target="_blank" rel="noopener">@WOLV090</a> • Powered by <a href="https://wolverbot.online" target="_blank" rel="noopener">WolverEye OSINT</a></p>
+      <h1>Content <span class="highlight">IN One Click</span></h1>
+      <p class="subtitle">Paste a token contract → Get research, script, thumbnails, shorts, metadata & wallet watchlist. Instantly.</p>
+      
+      <div class="input-section" id="inputSection">
+        <div class="input-wrapper">
+          <label for="tokenInput" class="visually-hidden">Token contract address or project name</label>
+          <input 
+            type="text" 
+            id="tokenInput" 
+            placeholder="0x1f9840a85d5af5bf1d1762f925bdaddc4201f984  or  uniswap  or  PEPE"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="inputHelp"
+          >
+          <button id="analyzeBtn" class="btn btn-primary" aria-label="Analyze token">
+            <span class="btn-text">Analyze</span>
+            <span class="btn-loader" hidden>⟳</span>
+          </button>
+        </div>
+        <p id="inputHelp" class="input-help">Ethereum, BSC, Polygon, Arbitrum, Optimism, Base, Avalanche — auto-detected</p>
+        <div class="examples">
+          <span>Try:</span>
+          <button class="example-btn" data-value="0x1f9840a85d5af5bf1d1762f925bdaddc4201f984">UNI</button>
+          <button class="example-btn" data-value="0x6b175474e89094c44da98b954eedeac495271d0f">DAI</button>
+          <button class="example-btn" data-value="pepe">PEPE</button>
+          <button class="example-btn" data-value="aerodrome">AERO</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <span>🔍 600+ Platform OSINT</span>
+        <span>⛓ Multi-Chain</span>
+        <span>🤖 AI-Powered</span>
+        <span>📦 Full Package Export</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" hidden>
+    <section id="progressSection" class="section progress-section" hidden>
+      <div class="container">
+        <div class="progress-card">
+          <div class="progress-header">
+            <h2>Building Your Content Package</h2>
+            <span class="progress-step" id="progressStep">Initializing...</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <ul class="progress-steps" id="progressSteps">
+            <li data-step="1"><span>1</span> Fetching on-chain data</li>
+            <li data-step="2"><span>2</span> Running WolverEye OSINT</li>
+            <li data-step="3"><span>3</span> Analyzing wallet clusters</li>
+            <li data-step="4"><span>4</span> Generating video angles</li>
+            <li data-step="5"><span>5</span> Building content package</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="section" hidden>
+      <div class="container">
+        <div class="results-header">
+          <div class="token-header">
+            <div class="token-logo" id="tokenLogo"></div>
+            <div class="token-info">
+              <h2 id="tokenName">Token Name</h2>
+              <p class="token-meta" id="TokenMeta">$SYMBOL • Chain • Updated just now</p>
+            </div>
+            <div class="token-actions">
+              <button class="btn btn-secondary" id="reanalyzeBtn">New Analysis</button>
+              <button class="btn btn-primary" id="exportAllBtn">Export Full Package</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist">
+          <button role="tab" class="tab-btn active" data-tab="research" aria-selected="true">📊 Research</button>
+          <button role="tab" class="tab-btn" data-tab="angles" aria-selected="false">🎯 Angles</button>
+          <button role="tab" class="tab-btn" data-tab="package" aria-selected="false">📦 Package</button>
+          <button role="tab" class="tab-btn" data-tab="watchlist" aria-selected="false">👁 Watchlist</button>
+        </div>
+
+        <div class="tab-panels">
+          <div role="tabpanel" class="tab-panel active" id="panel-research" aria-labelledby="tab-research">
+            <div class="research-grid" id="researchGrid"></div>
+          </div>
+
+          <div role="tabpanel" class="tab-panel" id="panel-angles" aria-labelledby="tab-angles" hidden>
+            <div class="angles-grid" id="anglesGrid"></div>
+            <div class="angle-actions" hidden id="angleActions">
+              <p>Pick an angle to generate the full content package</p>
+              <button class="btn btn-primary" id="generatePackageBtn" disabled>Generate Full Package</button>
+            </div>
+          </div>
+
+          <div role="tabpanel" class="tab-panel" id="panel-package" aria-labelledby="tab-package" hidden>
+            <div class="package-grid" id="packageGrid"></div>
+            <div class="package-exports" id="packageExports"></div>
+          </div>
+
+          <div role="tabpanel" class="tab-panel" id="panel-watchlist" aria-labelledby="tab-watchlist" hidden>
+            <div class="watchlist-content" id="watchlistContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built with ❤️ by <a href="https://x.com/WOLV090" target="_blank" rel="noopener">@WOLV090</a> | <a href="https://wolverbot.online" target="_blank" rel="noopener">WolverEye</a> | <a href="https://github.com/WOLV090/content-in-one-click" target="_blank" rel="noopener">Open Source</a></p>
+      <p class="donate">Useful? <a href="https://wolverbot.online/donate" target="_blank" rel="noopener">Send crypto 💎</a> → <code style="font-size: 0.8em; background: var(--bg); padding: 2px 6px; border-radius: 4px;">0xeF1d74C03F30d2F85b8c7Fb32D1D49f204a51181</code></p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

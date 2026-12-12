@@ -1,0 +1,47 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0a192f"/>
+  <!-- Background pattern -->
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1a2d4a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  
+  <!-- Accent lines -->
+  <line x1="0" y1="200" x2="1200" y2="200" stroke="#64ffda" stroke-width="2" opacity="0.3"/>
+  <line x1="0" y1="430" x2="1200" y2="430" stroke="#64ffda" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Main content -->
+  <text x="600" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="48" font-weight="700" fill="#ccd6f6" letter-spacing="-1">Content IN One Click</text>
+  <text x="600" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64ffda" font-weight="600">Token → Research → Script → Thumbnails → Shorts → Metadata</text>
+  
+  <!-- Flow arrows -->
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#8892b0">
+    <text x="200" y="340" text-anchor="middle">📋 Paste Contract</text>
+    <text x="600" y="340" text-anchor="middle">🤖 AI Analyzes</text>
+    <text x="1000" y="340" text-anchor="middle">📦 Full Package</text>
+  </g>
+  
+  <!-- Arrows -->
+  <path d="M 350 320 L 450 320" stroke="#64ffda" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M 750 320 L 850 320" stroke="#64ffda" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64ffda"/>
+    </marker>
+  </defs>
+  
+  <!-- Package contents -->
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#8892b0">
+    <text x="600" y="400" text-anchor="middle">📊 Research  •  🎯 3 Angles  •  🎬 8-min Script  •  🎨 5 Thumbnails  •  📱 3 Shorts  •  🔖 Metadata  •  👁 Watchlist</text>
+  </g>
+  
+  <!-- Branding -->
+  <text x="600" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#64ffda" font-weight="600">Built by @WOLV090  •  Powered by WolverEye OSINT</text>
+  <text x="600" y="540" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#5a6a8a">wolverbot.oneline  •  t.me/WOLV090  •  Open Source</text>
+  
+  <!-- Corner accents -->
+  <circle cx="100" cy="100" r="60" stroke="#64ffda" stroke-width="2" fill="none" opacity="0.2"/>
+  <circle cx="1100" cy="530" r="60" stroke="#64ffda" stroke-width="2" fill="none" opacity="0.2"/>
+</svg>
